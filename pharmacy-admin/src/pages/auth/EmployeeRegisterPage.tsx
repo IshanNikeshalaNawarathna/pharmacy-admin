@@ -1,14 +1,16 @@
+"use client";
+
 import { useState, type FormEvent } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CheckCircle2, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 export function EmployeeRegisterPage() {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(false);
   const [registered, setRegistered] = useState(false);
-  const fromUsers = new URLSearchParams(location.search).get("from") === "users";
+  const fromUsers = searchParams.get("from") === "users";
   const returnPath = fromUsers ? "/users" : "/dashboard";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -47,7 +49,7 @@ export function EmployeeRegisterPage() {
                 <Button
                   type="button"
                   className="mt-6"
-                  onClick={() => navigate(returnPath)}
+                  onClick={() => router.push(returnPath)}
                 >
                   {fromUsers ? "Back to users" : "Back to dashboard"}
                 </Button>
@@ -180,7 +182,7 @@ export function EmployeeRegisterPage() {
               <div className="flex items-center justify-between gap-3 md:col-span-2">
                 <button
                   type="button"
-                  onClick={() => navigate(returnPath)}
+                  onClick={() => router.push(returnPath)}
                   className="text-sm font-medium text-brand-700 hover:underline"
                 >
                   Back
@@ -189,7 +191,7 @@ export function EmployeeRegisterPage() {
                   <Button
                     variant="secondary"
                     type="button"
-                    onClick={() => navigate(returnPath)}
+                    onClick={() => router.push(returnPath)}
                   >
                     Cancel
                   </Button>

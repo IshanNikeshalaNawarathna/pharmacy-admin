@@ -1,5 +1,7 @@
+"use client";
+
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   ChevronLeft,
@@ -30,7 +32,7 @@ const statusTone: Record<UserStatus, Tone> = {
 const tabs = ["All", "Active", "Invited", "Suspended"] as const;
 
 export function UsersPage() {
-  const navigate = useNavigate();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>("All");
   const [roleFilter, setRoleFilter] = useState("All roles");
@@ -149,7 +151,7 @@ export function UsersPage() {
                 </div>
               )}
             </div>
-            <Button onClick={() => navigate("/register?from=users")}>
+            <Button onClick={() => router.push("/register?from=users")}>
               <UserPlus className="h-4 w-4" />
               Invite user
             </Button>

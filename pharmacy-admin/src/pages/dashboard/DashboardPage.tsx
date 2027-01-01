@@ -1,3 +1,5 @@
+"use client";
+
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip } from "recharts";
 import {
   ArrowRight,

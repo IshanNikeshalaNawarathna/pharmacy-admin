@@ -1,4 +1,8 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { ChevronsLeft, ChevronsRight, Bell, LogOut, Menu, Search, X } from "lucide-react";
 import { NAV_ITEMS } from "@/config/navigation";
 import { COUNTRIES } from "@/config/countries";
@@ -8,10 +12,12 @@ import { Button } from "@/components/ui/Button";
 
 function SidebarContent({
   collapsed,
+  pathname,
   onNavigate,
   onClose,
 }: {
   collapsed: boolean;
+  pathname: string;
   onNavigate?: () => void;
   onClose?: () => void;
 }) {
@@ -39,22 +45,22 @@ function SidebarContent({
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           return (
-            <NavLink
+            <Link
               key={item.path}
-              to={item.path}
+              href={item.path}
               onClick={onNavigate}
               title={item.label}
-              className={({ isActive }) =>
-                cn(
-                  "flex items-center gap-3 rounded-input px-3 py-2 text-sm font-medium transition",
-                  isActive ? "bg-brand-50 text-brand-700" : "text-muted hover:bg-surface-2 hover:text-fg",
-                  collapsed && "justify-center px-0",
-                )
-              }
+              className={cn(
+                "flex items-center gap-3 rounded-input px-3 py-2 text-sm font-medium transition",
+                pathname === item.path || pathname.startsWith(`${item.path}/`)
+                  ? "bg-brand-50 text-brand-700"
+                  : "text-muted hover:bg-surface-2 hover:text-fg",
+                collapsed && "justify-center px-0",
+              )}
             >
               <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               {!collapsed && <span className="truncate">{item.label}</span>}
-            </NavLink>
+            </Link>
           );
         })}
       </nav>
@@ -62,8 +68,9 @@ function SidebarContent({
   );
 }
 
-export function DashboardLayout() {
-  const navigate = useNavigate();
+export function DashboardLayout({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const {
     countryCode,
     setCountry,
@@ -82,7 +89,7 @@ export function DashboardLayout() {
           sidebarCollapsed ? "w-[72px]" : "w-64",
         )}
       >
-        <SidebarContent collapsed={sidebarCollapsed} />
+        <SidebarContent collapsed={sidebarCollapsed} pathname={pathname} />
       </aside>
 
       {/* Mobile drawer */}
@@ -92,6 +99,7 @@ export function DashboardLayout() {
           <aside className="absolute inset-y-0 left-0 w-64 bg-surface shadow-xl">
             <SidebarContent
               collapsed={false}
+              pathname={pathname}
               onNavigate={() => setMobileNavOpen(false)}
               onClose={() => setMobileNavOpen(false)}
             />
@@ -152,7 +160,7 @@ export function DashboardLayout() {
               </div>
               <button
                 type="button"
-                onClick={() => navigate("/login")}
+                onClick={() => router.push("/login")}
                 aria-label="Log out"
                 title="Log out"
                 className="ml-1 rounded-input p-2 text-muted hover:bg-rose-50 hover:text-rose-700"
@@ -164,7 +172,7 @@ export function DashboardLayout() {
         </header>
 
         <main className="mx-auto max-w-[1440px] p-4 md:p-6">
-          <Outlet />
+          {children}
         </main>
       </div>
     </div>
