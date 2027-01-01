@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Components use semantic names (bg-surface, text-fg, border-line)
+   so light and dark themes switch without component changes. */
+:root {
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --surface-2: #f1f5f5;
+  --fg: #0f172a;
+  --fg-muted: #64748b;
+  --line: #e2e8f0;
+  --on-brand: #ffffff;
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-600: #0f766e;
+  --brand-700: #115e59;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #111a2b;
+  --surface-2: #17223a;
+  --fg: #e2e8f0;
+  --fg-muted: #94a3b8;
+  --line: #1e2b44;
+  --on-brand: #0b1220;
+  --brand-50: #0d2b2a;
+  --brand-100: #134e4a;
+  --brand-600: #2dd4bf;
+  --brand-700: #5eead4;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
