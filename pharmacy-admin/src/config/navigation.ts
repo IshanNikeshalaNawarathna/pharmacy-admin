@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  ClipboardCheck,
   CreditCard,
   FileText,
   LayoutDashboard,
@@ -30,6 +31,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: "/customers", label: "Customers", icon: Users, buildStep: 5 },
   { path: "/catalogue", label: "Catalogue", icon: Pill, buildStep: 5 },
   { path: "/inventory", label: "Inventory", icon: Boxes, buildStep: 5 },
+  { path: "/grn", label: "GRN", icon: ClipboardCheck, buildStep: 5 },
   { path: "/delivery", label: "Delivery Zones", icon: MapIcon, buildStep: 6 },
   { path: "/invoices", label: "Invoices", icon: Receipt, buildStep: 6 },
   { path: "/payments", label: "Payments", icon: CreditCard, buildStep: 6 },
