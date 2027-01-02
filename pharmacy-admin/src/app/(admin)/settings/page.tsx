@@ -1,4 +1,4 @@
-import { SettingsPage } from "@/pages/settings/SettingsPage";
+import { SettingsPage } from "@/components/pages/settings/SettingsPage";
 
 export default function SettingsRoute() {
   return <SettingsPage />;

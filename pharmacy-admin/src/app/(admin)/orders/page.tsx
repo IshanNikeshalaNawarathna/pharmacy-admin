@@ -1,4 +1,4 @@
-import { OrdersPage } from "@/pages/orders/OrdersPage";
+import { OrdersPage } from "@/components/pages/orders/OrdersPage";
 
 export default function OrdersRoute() {
   return <OrdersPage />;

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { EmployeeRegisterPage } from "@/pages/auth/EmployeeRegisterPage";
+import { EmployeeRegisterPage } from "@/components/pages/auth/EmployeeRegisterPage";
 
 export default function RegisterRoute() {
   return (

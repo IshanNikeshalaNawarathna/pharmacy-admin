@@ -1,4 +1,4 @@
-import { UsersPage } from "@/pages/users/UsersPage";
+import { UsersPage } from "@/components/pages/users/UsersPage";
 
 export default function UsersRoute() {
   return <UsersPage />;
